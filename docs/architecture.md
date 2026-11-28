@@ -49,3 +49,7 @@ Versioned chat roles and shared configuration are now implemented. See [Project 
 ## Resource ledger
 
 Shared resource observations and confirmed movements are implemented without modifying the inventory tables. Planned spending remains separate. See [Resource ledger](resources.md).
+
+## Inventory extensions
+
+Extend the existing versioned inventory and evidence model instead of adding independent stores for simple individual attributes. See [Inventory extensions](inventory-extensions.md).

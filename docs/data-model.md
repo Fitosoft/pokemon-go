@@ -1,4 +1,4 @@
-# Data model — schema 0.5.1
+# Data model — schema 0.5.2
 
 The migration files define exact types, constraints and privileges.
 
@@ -65,3 +65,7 @@ Resources and movements, strategic goals, planned actions, decisions, assessment
 ## Resources
 
 Four resource tables separate definitions, current balances, history and atomic operations. See [Resource ledger](resources.md).
+
+## Inventory extensions
+
+The Pokémon row includes postcard origin, protection, observed HP and Max Battle properties. See [Inventory extensions](inventory-extensions.md).

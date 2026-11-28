@@ -38,3 +38,7 @@ Use a common mailbox with explicit lifecycle transitions, audit and acknowledgem
 ## ADR 013 — Separate the resource ledger from inventory (Accepted)
 
 Keep confirmed observations and movements auditable without requiring a Pokémon reference. Maintain stable shared resource pools and distinguish unresolved reconciliation from known movements. Delegate only simple catalog additions to the resource lead; retain technical ownership of pool mappings and rules.
+
+## ADR 014 — Extend individual inventory attributes (Accepted)
+
+Reuse stable Pokémon identities and controlled evidence writes for postcard origin, protection, health and Max Battle attributes. Require explicit invalidation of dependent observations rather than silently retaining stale values. Preserve historical audit snapshots.

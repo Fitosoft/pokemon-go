@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.6.1
+# Public technical contract reference — 0.6.2
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -45,3 +45,7 @@ See [Shared mailbox](mailbox.md) for controlled transitions and context retrieva
 ## Resources
 
 See [Resource ledger](resources.md) for controlled catalog and balance operations, evidence requirements and delegation boundaries.
+
+## Inventory extensions
+
+See [Inventory extensions](inventory-extensions.md) for field evidence, protection and explicit invalidation rules.

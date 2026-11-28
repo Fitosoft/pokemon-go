@@ -23,4 +23,6 @@ BEGIN;
 \ir migrations/20261128114038_pogo_resource_contract.sql
 \ir migrations/20261128114418_pogo_resource_catalog_delegation.sql
 \ir migrations/20261128114431_pogo_resource_catalog_delegation_contract.sql
+\ir migrations/20261128140051_pogo_inventory_extensions.sql
+\ir migrations/20261128140127_pogo_inventory_extensions_contract.sql
 COMMIT;

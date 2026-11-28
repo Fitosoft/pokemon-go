@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.5.2 / contract 0.6.2 — 2026-11-28
+
+- Add postcard origin, individual collection protection, observed HP and independent Max Battle eligibility and move fields.
+- Extend controlled writes and require explicit invalidation of stale dependent fields.
+- Preserve existing records, evidence, identities and historical audit snapshots.
+
+
 ## Schema 0.5.1 / contract 0.6.1 — 2026-11-28
 
 - Delegate limited global item additions to the resource lead, with controlled validation.
