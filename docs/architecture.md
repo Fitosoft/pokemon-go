@@ -57,3 +57,7 @@ Extend the existing versioned inventory and evidence model instead of adding ind
 ## Chat initialization
 
 Keep project bootstrap short and move mutable project instructions into the versioned configuration store. Use the existing mailbox for capture intake rather than a new inventory write path. See [Chat initialization](chat-initialization.md).
+
+## Operational size monitoring
+
+Use append-only physical-size measurements and optional database-native scheduling. Keep deployment-specific baseline data and job configuration separate from the portable application schema.

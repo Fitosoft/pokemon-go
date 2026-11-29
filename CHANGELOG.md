@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.5.4 / contract 0.6.5 — 2026-11-29
+
+- Add an append-only database size history and controlled daily measurements.
+- Support optional native Supabase Cron scheduling, with actual automatic execution tested.
+- Document bulk resource catalog validation and schema-scoped restore requirements.
+
+
 ## Schema 0.5.3 / contract 0.6.3 — 2026-11-29
 
 - Add a read-only chat initializer over the context API with a quick capture profile.

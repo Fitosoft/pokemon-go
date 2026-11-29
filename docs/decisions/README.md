@@ -46,3 +46,7 @@ Reuse stable Pokémon identities and controlled evidence writes for postcard ori
 ## ADR 015 — Centralize chat initialization (Accepted)
 
 Reuse the read-only context API, version mutable instructions, and introduce a logical quick capture role using the controlled mailbox. Keep the database identity and authorization boundaries in the bootstrap. Logical roles do not authenticate callers.
+
+## ADR 016 — Native database size monitoring (Accepted)
+
+Record physical database and application-schema size separately from logical backup size. Prefer an optional database-native scheduled function to AI-agent scheduling; preserve a manual fallback and document restoration of the scheduler.

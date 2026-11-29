@@ -53,3 +53,7 @@ See [Inventory extensions](inventory-extensions.md) for field evidence, protecti
 ## Initialization
 
 See [Chat initialization and quick capture](chat-initialization.md) for initializer and capture boundaries (contract 0.6.3).
+
+## Database size monitoring (0.6.5)
+
+See [Database size monitoring](database-size-monitoring.md) for controlled measurements, permissions and optional scheduling.

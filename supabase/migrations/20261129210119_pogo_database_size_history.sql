@@ -1,3 +1,4 @@
+-- Public edition: omit deployment-specific baseline measurements.
 create table pogo_meta.database_size_history (
  measurement_key text primary key check(btrim(measurement_key)<>''),
  observed_on date not null,

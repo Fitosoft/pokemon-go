@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.5.3**, technical contract **0.6.3**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.5.4**, technical contract **0.6.5**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 
@@ -35,3 +35,5 @@ Schema **0.5.3**, technical contract **0.6.3**, architecture milestone **R2.1**.
 This is a reference implementation, not a hosted service or a production-ready multi-user application. It uses a dedicated Supabase project, controlled SQL functions, backups and manual deployment. Do not connect a privileged AI integration to sensitive or unrelated production databases. Never commit credentials, player records or database dumps. Public migrations are sanitized historical editions, not the original deployment ledger.
 
 Pokémon GO and Pokémon are trademarks of their respective owners. This project is not affiliated with Niantic, Scopely, Nintendo, Game Freak or The Pokémon Company.
+
+See [Database size monitoring](docs/database-size-monitoring.md) for optional native scheduling and backup/restore notes.
