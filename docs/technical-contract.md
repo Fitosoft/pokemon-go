@@ -49,3 +49,7 @@ See [Resource ledger](resources.md) for controlled catalog and balance operation
 ## Inventory extensions
 
 See [Inventory extensions](inventory-extensions.md) for field evidence, protection and explicit invalidation rules.
+
+## Initialization
+
+See [Chat initialization and quick capture](chat-initialization.md) for initializer and capture boundaries (contract 0.6.3).

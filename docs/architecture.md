@@ -53,3 +53,7 @@ Shared resource observations and confirmed movements are implemented without mod
 ## Inventory extensions
 
 Extend the existing versioned inventory and evidence model instead of adding independent stores for simple individual attributes. See [Inventory extensions](inventory-extensions.md).
+
+## Chat initialization
+
+Keep project bootstrap short and move mutable project instructions into the versioned configuration store. Use the existing mailbox for capture intake rather than a new inventory write path. See [Chat initialization](chat-initialization.md).

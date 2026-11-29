@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.5.3 / contract 0.6.3 — 2026-11-29
+
+- Add a read-only chat initializer over the context API with a quick capture profile.
+- Centralize project instructions and capture protocol in versioned configuration.
+- Support controlled screenshot intake through the existing mailbox, without inventory writes by the intake role.
+
+
 ## Schema 0.5.2 / contract 0.6.2 — 2026-11-28
 
 - Add postcard origin, individual collection protection, observed HP and independent Max Battle eligibility and move fields.

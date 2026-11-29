@@ -39,3 +39,7 @@ The context now includes pending messages, tasks and results. See [Shared mailbo
 ## Resources
 
 The context advertises the resources module. Retrieve balances separately with `pogo.get_resource_overview()`. See [Resource ledger](resources.md).
+
+## Bootstrap
+
+The read-only initializer reuses this API and requires the versioned project instructions and quick capture protocol. See [Chat initialization](chat-initialization.md). The regular context refresh remains backward compatible.

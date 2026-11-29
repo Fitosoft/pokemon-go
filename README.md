@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.5.2**, technical contract **0.6.2**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.5.3**, technical contract **0.6.3**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 
@@ -21,6 +21,7 @@ Schema **0.5.2**, technical contract **0.6.2**, architecture milestone **R2.1**.
 - [Shared mailbox](docs/mailbox.md)
 - [Resource ledger](docs/resources.md)
 - [Inventory extensions](docs/inventory-extensions.md)
+- [Chat initialization and quick capture](docs/chat-initialization.md)
 - [Data model](docs/data-model.md)
 - [Technical contract](docs/technical-contract.md)
 - [Development workflow](docs/development-workflow.md)
