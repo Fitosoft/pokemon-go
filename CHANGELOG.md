@@ -1,5 +1,13 @@
 # Changelog
 
+## Schema 0.6.0 / contract 0.7.0 — 2026-11-29
+
+- Add versioned research definitions, personal instances and append-only observations.
+- Separate task completion, reward claims and encounters; retain uncertain and historical evidence.
+- Add controlled, idempotent writes and active requirements read API.
+- Release the technical module for a domain pilot; no automatic resource or progress booking.
+
+
 ## Schema 0.5.4 / contract 0.6.5 — 2026-11-29
 
 - Add an append-only database size history and controlled daily measurements.

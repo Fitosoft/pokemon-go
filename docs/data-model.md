@@ -69,3 +69,7 @@ Four resource tables separate definitions, current balances, history and atomic 
 ## Inventory extensions
 
 The Pokémon row includes postcard origin, protection, observed HP and Max Battle properties. See [Inventory extensions](inventory-extensions.md).
+
+## Research
+
+Four tables separate definition revisions, personal instances, observations and operation records. See [Research V1](research.md).

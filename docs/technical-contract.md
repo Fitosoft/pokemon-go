@@ -57,3 +57,7 @@ See [Chat initialization and quick capture](chat-initialization.md) for initiali
 ## Database size monitoring (0.6.5)
 
 See [Database size monitoring](database-size-monitoring.md) for controlled measurements, permissions and optional scheduling.
+
+## Research V1 (0.7.0)
+
+See [Research V1](research.md) for controlled APIs, versioned state and observation selection.

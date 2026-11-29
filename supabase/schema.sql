@@ -29,5 +29,8 @@ BEGIN;
 \ir migrations/20261129153415_pogo_chat_initialization_contract.sql
 \ir migrations/20261129210119_pogo_database_size_history.sql
 \ir migrations/20261129211602_pogo_database_size_monitoring_contract.sql
+\ir migrations/20261129214858_pogo_research_v1.sql
+\ir migrations/20261129223603_pogo_research_integrity_refinements.sql
+\ir migrations/20261129223722_pogo_research_v1_contract.sql
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

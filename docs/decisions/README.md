@@ -50,3 +50,7 @@ Reuse the read-only context API, version mutable instructions, and introduce a l
 ## ADR 016 — Native database size monitoring (Accepted)
 
 Record physical database and application-schema size separately from logical backup size. Prefer an optional database-native scheduled function to AI-agent scheduling; preserve a manual fallback and document restoration of the scheduler.
+
+## ADR 017 — Separate research definitions and observed progress (Accepted)
+
+Use a compact versioned document model with stable task and reward keys, separate personal instances and append-only observations. Separate task completion from reward collection. Require explicit evidence selection and preserve uncertainty; defer automatic action matching and optimization.

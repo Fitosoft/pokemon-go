@@ -61,3 +61,7 @@ Keep project bootstrap short and move mutable project instructions into the vers
 ## Operational size monitoring
 
 Use append-only physical-size measurements and optional database-native scheduling. Keep deployment-specific baseline data and job configuration separate from the portable application schema.
+
+## Research
+
+Pin personal progress to immutable definition revisions. Use structured documents with stable nested keys for variable tasks and rewards, backed by controlled writes, version checks and full observation history. No automatic cross-domain side effects.

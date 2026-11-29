@@ -188,3 +188,4 @@ do $$ declare f record;begin
 for f in select p.oid::regprocedure::text as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='pogo' and (p.proname like 'research_%' or p.proname in ('publish_research_definition','write_research_instance','get_research_overview','get_active_research_requirements')) loop
 execute 'revoke all on function '||f.sig||' from public,anon,authenticated,service_role,pogo_reader';
 end loop;end $$;
+
