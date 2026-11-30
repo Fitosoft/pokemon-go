@@ -1,4 +1,4 @@
-# Data model — schema 0.7.0
+# Data model — schema 0.7.1
 
 The migration files define exact types, constraints and privileges.
 
@@ -77,3 +77,7 @@ Four tables separate definition revisions, personal instances, observations and 
 ## Planning and assessments
 
 Three tables: `pogo.planning_objects` (stable identity and current pointer), `pogo.planning_revisions` (immutable typed documents and evidence) and `pogo.planning_operations` (idempotent requests and results). Composite keys pin historical revisions; controlled validation checks cross-module references. See [Planning and assessments](planning.md).
+
+## Observed appraisal category
+
+`pogo.pokemon.appraisal_stars` is nullable smallint 0–4 with per-field evidence, range and partial/full IV compatibility checks. `pogo.pokemon_appraisal_overview` exposes observed and effective categories separately; no extra table. See [Appraisal categories](appraisal-stars.md).

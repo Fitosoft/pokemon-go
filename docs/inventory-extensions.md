@@ -20,3 +20,7 @@ When species, form, level or maximum HP changes, explicitly refresh or clear pre
 Historical audit JSON retains its original shape. New nullable keys do not retroactively alter historical snapshots or constitute field observations. Compare snapshots in their schema context. Existing controlled guards and access model are preserved.
 
 Reference deployment sequential tests covered creation, retry, HP bounds/time/staleness, protection evidence, move type validation, invalidation on relevant changes, identity and origin/protection preservation across evolution, version conflict, conflicting observation, evidence consistency, direct-write rejection and legacy inserts. Fixtures were rolled back. True multi-session and public reconstruction tests remain deferred. Individual Mega history and adventure effects remain future work.
+
+## Appraisal category
+
+See [Appraisal categories](appraisal-stars.md) for the observed field, effective read view and consistency checks.

@@ -58,3 +58,5 @@ Required event_key, action_type, quantity positive integer, unit, status confirm
 ## Verification and limitations
 
 Rollback tests in the reference deployment exercised identity and version conflicts, exact retry, changed retry, dependency cycles, protection, approval versus deferral, multiple assessment variants, partial execution totals, duplicate events, ledger linkage, shared pools and alternative exclusion. Direct DML guard and read APIs tested; original data unchanged. Security advisor reported no lints. Genuine concurrent transaction tests and clean public restore were not performed. Domain pilot and independent acceptance remain required before routine imports. No external metadata synchronization, global score, reservations, automatic optimizer or game execution.
+
+Schema 0.7.1 adds an observed star category to the relevant assessment basis only when IVs are incomplete and the category is nonnull. See [Appraisal categories](appraisal-stars.md).

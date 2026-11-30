@@ -1,5 +1,13 @@
 # Changelog
 
+## Schema 0.7.1 / contract 0.8.1 — 2026-11-30
+
+- Add nullable observed appraisal_stars and a security-invoker appraisal overview.
+- Derive effective stars from complete IVs; validate observed category against known partial/full IVs and retain evidence history.
+- Require explicit refresh or clearing when IV-changing evidence invalidates an observed rating. No automatic backfill.
+- Extend assessment review basis only for nonnull observed stars with incomplete IVs.
+- Rollback tests passed; no security advisor findings. Independent clean reconstruction remains untested.
+
 ## Schema 0.7.0 / contract 0.8.0 — 2026-11-30
 
 - Add a shared versioned planning architecture with five independently validated object kinds.
