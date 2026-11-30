@@ -1,5 +1,13 @@
 # Changelog
 
+## Schema 0.7.0 / contract 0.8.0 — 2026-11-30
+
+- Add a shared versioned planning architecture with five independently validated object kinds.
+- Pin assessments, action dependencies, approvals and evidence to stable identities and revisions.
+- Separate planned quantities and costs from actual execution events; aggregate explicitly selected compatible plans by resource pool.
+- Add derived review and readiness flags and four read APIs. No automatic inventory, resource, research or game writes.
+- Technical rollback tests and security checks passed in the reference deployment; domain pilot pending. Public reconstruction and genuine concurrent tests not yet verified.
+
 ## Schema 0.6.0 / contract 0.7.0 — 2026-11-29
 
 - Add versioned research definitions, personal instances and append-only observations.

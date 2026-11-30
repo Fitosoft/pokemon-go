@@ -54,3 +54,7 @@ Record physical database and application-schema size separately from logical bac
 ## ADR 017 — Separate research definitions and observed progress (Accepted)
 
 Use a compact versioned document model with stable task and reward keys, separate personal instances and append-only observations. Separate task completion from reward collection. Require explicit evidence selection and preserve uncertainty; defer automatic action matching and optimization.
+
+## ADR 018 — Shared typed planning revisions (Accepted)
+
+Use three tables and five independently validated document types rather than separate infrastructure for every planning concept. Enforce versioned identity, role scope, typed references, proof of approval and execution, and separate cost estimates from resource movements. Use read-time review flags; defer automated scoring and optimization.

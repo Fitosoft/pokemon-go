@@ -65,3 +65,7 @@ Use append-only physical-size measurements and optional database-native scheduli
 ## Research
 
 Pin personal progress to immutable definition revisions. Use structured documents with stable nested keys for variable tasks and rewards, backed by controlled writes, version checks and full observation history. No automatic cross-domain side effects.
+
+## Planning and assessments
+
+Keep goals, assessments, decisions, planned actions and confirmed executions logically distinct within a small typed revision architecture. Planned costs never modify the ledger; execution records refer to existing evidence and resource events. Derive review flags from pinned input revisions and current state. Do not equate approval with execution.

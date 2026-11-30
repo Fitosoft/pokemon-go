@@ -1,4 +1,4 @@
-# Data model — schema 0.5.2
+# Data model — schema 0.7.0
 
 The migration files define exact types, constraints and privileges.
 
@@ -73,3 +73,7 @@ The Pokémon row includes postcard origin, protection, observed HP and Max Battl
 ## Research
 
 Four tables separate definition revisions, personal instances, observations and operation records. See [Research V1](research.md).
+
+## Planning and assessments
+
+Three tables: `pogo.planning_objects` (stable identity and current pointer), `pogo.planning_revisions` (immutable typed documents and evidence) and `pogo.planning_operations` (idempotent requests and results). Composite keys pin historical revisions; controlled validation checks cross-module references. See [Planning and assessments](planning.md).

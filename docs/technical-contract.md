@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.6.2
+# Public technical contract reference — 0.8.0
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -61,3 +61,7 @@ See [Database size monitoring](database-size-monitoring.md) for controlled measu
 ## Research V1 (0.7.0)
 
 See [Research V1](research.md) for controlled APIs, versioned state and observation selection.
+
+## Planning and assessments V1 (0.8.0)
+
+See [Planning and assessments](planning.md) for the pilot API, evidence, status and role boundaries.

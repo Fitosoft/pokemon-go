@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.6.0**, technical contract **0.7.0**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.7.0**, technical contract **0.8.0**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 
@@ -39,3 +39,5 @@ Pokémon GO and Pokémon are trademarks of their respective owners. This project
 See [Database size monitoring](docs/database-size-monitoring.md) for optional native scheduling and backup/restore notes.
 
 See [Research V1](docs/research.md) for versioned research definitions, progress and reward tracking.
+
+See [Planning and assessments V1](docs/planning.md) for controlled goals, assessments, decisions, action plans and execution evidence.
