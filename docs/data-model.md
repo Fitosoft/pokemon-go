@@ -1,4 +1,4 @@
-# Data model — schema 0.7.1
+# Data model — schema 0.7.2
 
 The migration files define exact types, constraints and privileges.
 
@@ -81,3 +81,5 @@ Three tables: `pogo.planning_objects` (stable identity and current pointer), `po
 ## Observed appraisal category
 
 `pogo.pokemon.appraisal_stars` is nullable smallint 0–4 with per-field evidence, range and partial/full IV compatibility checks. `pogo.pokemon_appraisal_overview` exposes observed and effective categories separately; no extra table. See [Appraisal categories](appraisal-stars.md).
+
+The appraisal view additionally exposes derived `iv_total` and `appraisal_category` (including `nundo` and `hundo`). No new stored field.

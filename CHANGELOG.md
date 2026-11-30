@@ -1,5 +1,10 @@
 # Changelog
 
+## Schema 0.7.2 / contract 0.8.2 — 2026-11-30
+
+- Append derived iv_total and appraisal_category to the existing appraisal view. Distinguish exact Nundos from other zero-star Pokémon; preserve the original star scale.
+- Eight rollback cases passed, permissions unchanged, security advisor clean. No inventory records rewritten.
+
 ## Schema 0.7.1 / contract 0.8.1 — 2026-11-30
 
 - Add nullable observed appraisal_stars and a security-invoker appraisal overview.

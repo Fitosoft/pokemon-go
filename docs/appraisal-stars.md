@@ -26,3 +26,16 @@ WHERE status = 'owned';
 The security-invoker view returns complete-IV-derived category when all three IVs are known, otherwise the observed category or NULL. Basis distinguishes complete_iv, observed and unknown; evidence metadata refers to the observed field. The reader role can read the view and execute the pure total-to-category helper, not write data. No grants to public API roles. Existing historical assessment basis stays unchanged when the observation is absent or IVs are complete; newly observed category with incomplete IVs triggers a review where relevant.
 
 No automatic backfill or new table. Import only individually attributable evidence using authorized controlled writes. No bulk import without approval. Tests exercised category boundaries, zero versus null, incomplete and complete IV consistency, fractional rejection, exact retry, old observation invalidation, history, readback and direct-DML rejection. Test records were rolled back; existing rows were not rewritten. Independent clean installation and true concurrent tests remain open.
+
+## Separate Nundo and Hundo categories (0.7.2 / 0.8.2)
+
+The existing read view additionally exposes `iv_total` (NULL when any IV is unknown) and `appraisal_category`: `nundo`, `zero_star`, `one_star`, `two_star`, `three_star`, `hundo`, or SQL NULL. Nundo requires all three individual IVs to be exactly zero. A zero-star observation with incomplete IVs does not establish or exclude a Nundo. Hundo corresponds to effective stars 4. Original observed/effective stars remain unchanged; no redundant stored category.
+
+```sql
+SELECT appraisal_category, count(*)
+FROM pogo.pokemon_appraisal_overview
+WHERE status = 'owned'
+GROUP BY appraisal_category;
+```
+
+Eight rollback tests covered exact zero, nonzero zero-star, observed zero with missing IVs, partial unknown, all unknown, exact perfect, observed perfect and observed three stars. All passed; reader grants and security-invoker settings retained.

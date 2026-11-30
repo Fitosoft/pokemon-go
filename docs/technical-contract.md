@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.1
+# Public technical contract reference — 0.8.2
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -69,3 +69,7 @@ See [Planning and assessments](planning.md) for the pilot API, evidence, status 
 ## Appraisal categories (0.8.1)
 
 See [Appraisal categories](appraisal-stars.md). Existing controlled inventory write signatures are unchanged.
+
+## Derived appraisal categories (0.8.2)
+
+See [Appraisal categories](appraisal-stars.md). Existing fields and write signatures remain unchanged.
