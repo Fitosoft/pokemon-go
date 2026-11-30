@@ -42,5 +42,6 @@ BEGIN;
 \ir migrations/20261130205044_pogo_appraisal_stars_contract.sql
 \ir migrations/20261130210100_pogo_appraisal_nundo_category.sql
 \ir migrations/20261130210118_pogo_appraisal_nundo_contract.sql
+\ir migrations/20261130225421_pogo_planning_operational_acceptance_contract.sql
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

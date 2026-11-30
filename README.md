@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.7.2**, technical contract **0.8.2**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.7.2**, technical contract **0.8.3**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 

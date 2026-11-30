@@ -1,5 +1,11 @@
 # Changelog
 
+## Schema 0.7.2 / contract 0.8.3 — 2026-11-30
+
+- Record operational acceptance of all seven domain pilots and supersede the limited-pilot restriction for the reference deployment.
+- Regular controlled individual domain writes and selective evidence-based adoption are authorized within existing role boundaries. No new schema, API or permissions; bulk safeguards unchanged.
+- Independent restore and genuine concurrent-session tests remain open.
+
 ## Schema 0.7.2 / contract 0.8.2 — 2026-11-30
 
 - Append derived iv_total and appraisal_category to the existing appraisal view. Distinguish exact Nundos from other zero-star Pokémon; preserve the original star scale.
