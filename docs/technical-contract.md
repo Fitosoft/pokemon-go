@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.6
+# Public technical contract reference — 0.8.7
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -89,3 +89,7 @@ The local runtime contract has been editorially consolidated into current techni
 ## Context synchronization (0.8.6)
 
 See [Context API 2.0](context-sync.md). The new functions are read-only and use the existing privileged integration. They do not authenticate conversation identities or grant domain permissions. Current mandatory rules must be retrieved for new tasks; readback and warm modes are same-interaction optimizations, not memory verification. The local profile map is versioned configuration, not part of public seed data. No changes to legacy initialization, handovers, or existing write functions.
+
+## Final context API (0.8.7)
+
+See [Context synchronization](context-sync.md). Full is the safe default; explicit delta is same-interaction only. Every current configuration item must be explicitly classified and described; missing assignments and stale catalog references produce conservative full fallback and warnings. No change to legacy initialization, handovers or domain writes. Local runtime configurations and pilot evidence are private.

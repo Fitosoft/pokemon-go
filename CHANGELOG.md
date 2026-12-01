@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.7.5 / contract 0.8.7 — 2026-12-02
+
+- Finalize Context API 2.0 after four successful reference-deployment pilots and approved regression tests.
+- Default to `full`; retain `sync` and `warm` aliases for `full` and `delta`. Nonempty known state is rejected in full mode. Missing mandatory loaded state forces full refresh.
+- Explicitly classify every current config key via core, role, task, on-demand or metadata assignment. Missing descriptions or assignments and stale references trigger conservative full inclusion and machine-readable warnings. Readback does not loop when an unchanged fallback basis is fully loaded.
+- Keep legacy initialization, full refresh, handover, domain permissions and data unchanged. No cross-turn cache or new table. Independent restore and simultaneous-session testing remain open.
+
 ## Schema 0.7.4 / contract 0.8.6 — 2026-12-01
 
 - Add two invoker-only read functions for role-based context synchronization and explicit batched revision retrieval.

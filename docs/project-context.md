@@ -57,3 +57,7 @@ Before publication compare the exact source revisions, review changed semantics 
 ## Context API 2.0 (0.8.6)
 
 A separate compatible read API supports mandatory role and task packages, a descriptive revision manifest, and compact mailbox readback. See [Context API 2.0](context-sync.md). The existing full context and initialization APIs are unchanged. The local `context_profiles` configuration is the single source for retrieval mappings and descriptions; do not duplicate normative rules inside descriptions.
+
+## Final context API 2.0 (0.8.7)
+
+Use the default full mode for each new substantive task. Explicit readback and delta may reuse only a known object from the same ongoing interaction and actually available rule texts. All configuration entries must be explicitly assigned; descriptions alone are insufficient. Preserve old APIs as compatibility and error recovery paths. The original capture-only initialization is unchanged. See [Context API](context-sync.md) for mode semantics and warning fields.
