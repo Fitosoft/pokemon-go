@@ -45,5 +45,8 @@ BEGIN;
 \ir migrations/20261130225421_pogo_planning_operational_acceptance_contract.sql
 \ir migrations/20261201144943_pogo_role_continuity_checkpoints.sql
 \ir migrations/20261201145049_pogo_role_continuity_bootstrap_contract.sql
+\ir migrations/20261201201935_pogo_context_manifest_read_apis.sql
+\ir migrations/20261201202028_pogo_context_readback_require_loaded_profile.sql
+\ir migrations/20261201202207_pogo_context_manifest_pilot_contract.sql
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

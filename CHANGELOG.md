@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.7.4 / contract 0.8.6 — 2026-12-01
+
+- Add two invoker-only read functions for role-based context synchronization and explicit batched revision retrieval.
+- Return a fresh mandatory core, role profile, contract and task packs for each new substantive task. A descriptive manifest and calculated local refresh day do not claim model memory.
+- Support compact mailbox readback and same-interaction reuse, with conservative full refresh on any changed basis, missing mandatory content or unknown configuration key. No cross-turn cache release, seen table or daily revision writes.
+- Validate all eleven configured role profiles, mailbox equivalence, stale/future days and versions, task-pack union, historic lookups, invalid requests, and rollback-only configuration changes. Existing initialization and handover definitions remain unchanged. Independent role pilot feedback and clean restore remain outstanding.
+
 ## Schema 0.7.3 / contract 0.8.5 — 2026-12-01
 
 - Consolidate the current administrative context, role descriptions and local technical contract after targeted domain review and explicit approval.

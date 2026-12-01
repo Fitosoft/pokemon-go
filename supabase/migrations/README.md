@@ -5,3 +5,5 @@ The historical files preserve the original migration identifiers and ordering. T
 Planning V1 migrations through contract 0.8.0 are included. The final contract migration is sanitized for the public 0.7.0 research-contract baseline; local planning configuration, domain pilot and explicit approval are required. No private pilot assignments or player records are shipped.
 
 Role-continuity migrations through contract 0.8.4 add the private checkpoint structure and initialization integration. No personal checkpoint rows are included. They do not authorize a fresh installation or grant reader access to private continuity notes.
+
+The context API 2.0 migrations add two read functions and a conservative readback refinement. The final contract migration is sanitized for the public predecessor 0.8.4 (private metadata-only 0.8.5 is intentionally omitted). Local `context_profiles` and private runtime contracts must be configured separately. No production profiles, messages or handovers are included; no automatic readiness promotion. Independent reconstruction testing remains outstanding.

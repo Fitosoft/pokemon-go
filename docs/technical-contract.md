@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.5
+# Public technical contract reference — 0.8.6
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -85,3 +85,7 @@ See [Role continuity](role-continuity.md) for the private checkpoint API and ini
 ## Current-state consolidation (0.8.5)
 
 The local runtime contract has been editorially consolidated into current technical invariants and explicit references to the authoritative domain conventions. Prior revisions remain available; old pilot restrictions are not current operational restrictions. All existing APIs, authorization boundaries, evidence checks, guarded writes, backup requirements and the role-continuity mechanism remain unchanged. The public reference and structural seed are not substitutes for the local runtime contract. No production configuration text, role-specific working notes, mailbox content or private handovers is published here. The reconstruction SQL is unchanged; this is a metadata-only release.
+
+## Context synchronization (0.8.6)
+
+See [Context API 2.0](context-sync.md). The new functions are read-only and use the existing privileged integration. They do not authenticate conversation identities or grant domain permissions. Current mandatory rules must be retrieved for new tasks; readback and warm modes are same-interaction optimizations, not memory verification. The local profile map is versioned configuration, not part of public seed data. No changes to legacy initialization, handovers, or existing write functions.
