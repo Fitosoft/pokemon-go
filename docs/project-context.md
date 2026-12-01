@@ -43,3 +43,7 @@ The context advertises the resources module. Retrieve balances separately with `
 ## Bootstrap
 
 The read-only initializer reuses this API and requires the versioned project instructions and quick capture protocol. See [Chat initialization](chat-initialization.md). The regular context refresh remains backward compatible.
+
+## Role continuity checkpoints (initialization API 1.1)
+
+`init_chat(role)` includes the latest checkpoint for durable roles. `get_chat_context(role)` never returns checkpoint content. See [Role continuity](role-continuity.md) for initial publication, explicit replacement and daily maintenance.

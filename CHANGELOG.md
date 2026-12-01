@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.7.3 / contract 0.8.4 — 2026-12-01
+
+- Add one private append-only role-handover table and controlled read/write APIs with optimistic versions, idempotency, instance replacement and daily checkpoint protection.
+- Return the latest checkpoint only on durable-role initialization; ordinary context refresh contains no handover document. Short-lived capture instances are exempt.
+- Preserve authoritative domain data and current configuration as the primary sources. No credentials, private checkpoints or player data in the public repository.
+- Rollback tests passed; the RLS default-deny table intentionally has no public policy. Independent restore and true concurrent-session tests remain open.
+
 ## Schema 0.7.2 / contract 0.8.3 — 2026-11-30
 
 - Record operational acceptance of all seven domain pilots and supersede the limited-pilot restriction for the reference deployment.

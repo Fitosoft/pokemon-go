@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.3
+# Public technical contract reference — 0.8.4
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -77,3 +77,7 @@ See [Appraisal categories](appraisal-stars.md). Existing fields and write signat
 ## Planning operational acceptance (0.8.3)
 
 The reference deployment's seven domain pilots have been accepted. The operational pilot restriction is superseded, subject to the existing role and evidence safeguards. No schema or API changes; see [planning](planning.md).
+
+## Role continuity (0.8.4)
+
+See [Role continuity](role-continuity.md) for the private checkpoint API and initialization behavior. A checkpoint is supplementary context, not authoritative evidence or authorization.

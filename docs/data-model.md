@@ -1,4 +1,4 @@
-# Data model — schema 0.7.2
+# Data model — schema 0.7.3
 
 The migration files define exact types, constraints and privileges.
 
@@ -83,3 +83,7 @@ Three tables: `pogo.planning_objects` (stable identity and current pointer), `po
 `pogo.pokemon.appraisal_stars` is nullable smallint 0–4 with per-field evidence, range and partial/full IV compatibility checks. `pogo.pokemon_appraisal_overview` exposes observed and effective categories separately; no extra table. See [Appraisal categories](appraisal-stars.md).
 
 The appraisal view additionally exposes derived `iv_total` and `appraisal_category` (including `nundo` and `hundo`). No new stored field.
+
+## Role continuity
+
+`pogo_meta.chat_handovers` retains immutable role/version checkpoints, writer instance UUID, mode, reason, operation key, a five-section JSON document, creation day and role/contract revision. No separate current-pointer table; select the greatest version per role. No domain data is changed. See [Role continuity](role-continuity.md).
