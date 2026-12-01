@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.7.3**, technical contract **0.8.4**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.7.3**, technical contract **0.8.5**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 
@@ -45,3 +45,5 @@ See [Planning and assessments V1](docs/planning.md) for controlled goals, assess
 See [Appraisal categories](docs/appraisal-stars.md) for observed and derived star ratings without invented individual IVs.
 
 See [Role continuity](docs/role-continuity.md) for private versioned handover checkpoints, loaded at chat initialization rather than routine refresh.
+
+See [Context maintenance](docs/project-context.md#current-state-and-context-maintenance-085) for the editorial consolidation and single-source-of-truth policy. Runtime contract 0.8.5 changes metadata only; the public structural reconstruction remains unchanged.

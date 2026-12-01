@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.4
+# Public technical contract reference — 0.8.5
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -81,3 +81,7 @@ The reference deployment's seven domain pilots have been accepted. The operation
 ## Role continuity (0.8.4)
 
 See [Role continuity](role-continuity.md) for the private checkpoint API and initialization behavior. A checkpoint is supplementary context, not authoritative evidence or authorization.
+
+## Current-state consolidation (0.8.5)
+
+The local runtime contract has been editorially consolidated into current technical invariants and explicit references to the authoritative domain conventions. Prior revisions remain available; old pilot restrictions are not current operational restrictions. All existing APIs, authorization boundaries, evidence checks, guarded writes, backup requirements and the role-continuity mechanism remain unchanged. The public reference and structural seed are not substitutes for the local runtime contract. No production configuration text, role-specific working notes, mailbox content or private handovers is published here. The reconstruction SQL is unchanged; this is a metadata-only release.

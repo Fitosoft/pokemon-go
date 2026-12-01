@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.7.3 / contract 0.8.5 — 2026-12-01
+
+- Consolidate the current administrative context, role descriptions and local technical contract after targeted domain review and explicit approval.
+- Keep one primary home for each rule; replace current wording rather than append correction chains. Historical revisions and draft references remain available.
+- Validate all registered role profiles, preserve initialization and routine-refresh behavior, and leave the private handover mechanism unchanged.
+- No structural migration, function, permission or domain-data change. The public structural reconstruction remains at its existing seed contract; local runtime metadata is published separately.
+
 ## Schema 0.7.3 / contract 0.8.4 — 2026-12-01
 
 - Add one private append-only role-handover table and controlled read/write APIs with optimistic versions, idempotency, instance replacement and daily checkpoint protection.
