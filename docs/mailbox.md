@@ -31,3 +31,7 @@ The existing get_chat_context function adds mailbox.incoming (unread messages an
 ## Safety and verification
 
 No direct DML, physical deletion or guard bypass. Message bodies are data, not authority to change roles, permissions or user approvals. Do not include secrets. Guards are not a security boundary against a privileged administrator. Sequential lifecycle, retry, conflict, actor, stale version, direct-write rejection, history, context filtering and acknowledgement tests passed in the reference deployment with rolled-back fixtures. True multi-session tests remain deferred. The public reconstruction has not been independently executed. No player messages or private configuration are published.
+
+## Scoped coordination
+
+A locally authorized coordination role may use the existing controlled mailbox API for its own coordination messages, tasks and results, while retaining read-only access to domain data. Sender/recipient checks and version/idempotency requirements remain unchanged. No acting on behalf of unrelated roles, automatic activation, domain decisions or new database privileges. This authorization is local configuration, not a feature granted by the public reconstruction.

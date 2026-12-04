@@ -1,5 +1,11 @@
 # Changelog
 
+## Local contract 0.8.10 (schema 0.7.6) — 2026-12-04
+
+- Make required continuity-checkpoint verification part of work completion and require clear disclosure of failures.
+- Monitor compliance against evidenced activity and report recurrent omissions without inferring inactivity from missing evidence.
+- Authorize the designated coordinator's own scoped mailbox operations using the existing controlled API. No domain writes, acting for other roles, DDL or database privilege changes. Public reference remains 0.8.8.
+
 ## Local contract 0.8.9 (schema 0.7.6) — 2026-12-04
 
 - Accept the four-pool resource reconciliation pilot and enable controlled regular use by the designated resource lead in the reference deployment.

@@ -99,3 +99,7 @@ See [Context synchronization](context-sync.md). Full is the safe default; explic
 See [Resource reconciliation V2](resource-reconciliation.md) for the controlled preview/apply contract, local authorization gate, separate audit and immutable evidence. No automatic release on reconstruction.
 
 The reference deployment subsequently published a local-only operational contract 0.8.9 to authorize regular controlled reconciliation after pilot acceptance. This is not a new structural migration or a public release marker. The generic reconstruction remains at 0.8.8 until its owner configures and approves local operation.
+
+## Local contract 0.8.10 (schema unchanged)
+
+The reference deployment strengthened checkpoint verification and explicitly authorized its coordination role's own scoped mailbox operations. No DDL, role grants or domain write authority changed. See [Role continuity](role-continuity.md) and [Shared mailbox](mailbox.md). The public reference contract and building status remain unchanged.
