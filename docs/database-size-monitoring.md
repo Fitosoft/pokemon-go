@@ -28,3 +28,7 @@ The reference deployment verified an actual automatic test execution, then chang
 ## Resource catalog
 
 Bulk catalog imports use the existing controlled catalog publisher. Validate source family mappings, current availability and localized names, preserve existing definitions, test exact retry and paired candy/XL coverage, and compare personal balance/history checksums in the transaction. Uncertain future or special families are not automatically imported. Catalog definitions do not create personal balances; unknown is not zero. Private deployment-specific catalog imports and backup sizes are not shipped.
+
+## Operational responsibility (local contract 0.8.11)
+
+The designated coordination role performs routine read-only checks of the named job, execution history, due daily measurement and database/application size trends during its status reviews. Assess the expected 03:00 UTC run only after it is due. Report missing, failed or unexpected results to the technical administrator with evidence. The technical administrator remains responsible for job configuration, repair and the controlled measurement fallback; the coordinator does not execute the measurement function or modify cron. No ACL, schema or scheduling change is implied. Other comparable read-only checks can be explicitly delegated within the coordinator's authorized scope. Neither role runs autonomously in the background.

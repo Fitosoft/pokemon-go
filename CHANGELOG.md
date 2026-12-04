@@ -1,5 +1,11 @@
 # Changelog
 
+## Local contract 0.8.11 (schema 0.7.6) — 2026-12-04
+
+- Delegate routine read-only cron, measurement-completeness and size-trend checks to the authorized coordinator, while retaining technical repair and measurement writes with administration.
+- Strengthen local evidence requirements for irreversible recommendations, proactive collection of relevant combat data, and disclosure of technical interruptions requiring another user activation.
+- Metadata-only revision; no DDL, ACL or domain data changes. Public reference remains 0.8.8.
+
 ## Local contract 0.8.10 (schema 0.7.6) — 2026-12-04
 
 - Make required continuity-checkpoint verification part of work completion and require clear disclosure of failures.

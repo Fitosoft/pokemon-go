@@ -103,3 +103,7 @@ The reference deployment subsequently published a local-only operational contrac
 ## Local contract 0.8.10 (schema unchanged)
 
 The reference deployment strengthened checkpoint verification and explicitly authorized its coordination role's own scoped mailbox operations. No DDL, role grants or domain write authority changed. See [Role continuity](role-continuity.md) and [Shared mailbox](mailbox.md). The public reference contract and building status remain unchanged.
+
+## Local contract 0.8.11 (schema unchanged)
+
+Routine read-only database-size and cron monitoring is assigned to the locally designated coordination role; repair, configuration and measurement writes remain with technical administration. See [Database size monitoring](database-size-monitoring.md). The reference deployment also strengthened local recommendation-quality and work-completion rules. These private operational policies are not public seed data. No structural migration, database grants or new domain write authority. Public reference baseline remains unchanged.
