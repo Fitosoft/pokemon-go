@@ -11,3 +11,5 @@ The context API 2.0 migrations add two read functions and a conservative readbac
 Final context API migrations update the read function and the sanitized reference contract to 0.8.7. The reference deployment additionally publishes local versioned profile and operational rules (not included in public migrations). The local context_profiles document must include on_demand and metadata arrays with explicit coverage. Independent reconstruction testing remains outstanding.
 
 Resource reconciliation V2 migrations preserve the original structural SQL and identifiers. The final pilot-contract migration retains the audit constraint and publishes a generic reference contract only; local release markers, profiles, private rules, project binding and player data are excluded. The public installation remains building.
+
+The reference deployment's subsequent local operational acceptance (contract 0.8.9) is metadata-only and intentionally not a public migration. Its schema remains 0.7.6; public reference contract 0.8.8 is unchanged.

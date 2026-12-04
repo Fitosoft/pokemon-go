@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.7.6**, technical contract **0.8.8**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.7.6**, technical contract **0.8.8**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. Resource reconciliation V2 was operationally accepted on 2026-12-04; its local runtime contract advanced to 0.8.9 without structural changes. The public reference contract remains 0.8.8. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 

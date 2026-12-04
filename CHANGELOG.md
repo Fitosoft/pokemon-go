@@ -1,5 +1,12 @@
 # Changelog
 
+## Local contract 0.8.9 (schema 0.7.6) — 2026-12-04
+
+- Accept the four-pool resource reconciliation pilot and enable controlled regular use by the designated resource lead in the reference deployment.
+- Publish local versioned contract and operating rules atomically, without DDL, ACL changes, bulk corrections or changes to resource balances. Other domain roles retain ordinary evidence workflows only.
+- Independently verify the four audit results, five covered movements, stale and empty preview rejection, and the nine new invoker-only functions' ACLs. Security advisor reported only the intentional private checkpoint-table RLS informational finding.
+- Public structural baseline remains 0.7.6 / 0.8.8; local configuration and owner authorization are not shipped. Independent restore and simultaneous-session testing remain open.
+
 ## Schema 0.7.6 / contract 0.8.8 — 2026-12-04
 
 - Add controlled resource reconciliation using existing ledger tables, immutable original evidence and separate reconciliation audit rows.
