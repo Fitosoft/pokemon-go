@@ -77,3 +77,5 @@ Resolve ambiguous resource observations through evidence-linked, versioned previ
 ## Retention V1 pilot
 
 Reuse versioned configuration, inventory field evidence, existing assessments and planning objects. A typed, scoped read-only evaluator distinguishes observed facts, eligibility, proven protection and unresolved demand. Missing source data stays unknown; there is no complete comparison/assignment engine or automatic transfer in the pilot. See [retention.md](retention.md).
+
+The pilot also includes a pure structural assignment validator, separate from factual eligibility, demand and eventual selection. It cannot certify coverage or authorize a transfer.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Retention V1 pilot refinements — contract 0.8.14 (schema 0.7.7) — 2026-12-04
+
+- Preserve unresolved scalar-IV conflicts across unrelated inventory revisions; propagate conflict to combat assertions. A verified current time-bounded direct target of one ready/approved plan can establish temporary protection; ambiguous or outdated plans remain unresolved.
+- Add a bounded pure assignment-consistency check for quantities, incompatible builds, simultaneous duplicate use and replacement witnesses. It checks structure only, not factual eligibility or full inventory coverage, and cannot authorize transfers.
+- Additional seven rollback-based assertions and nine assignment cases passed. Corrected an ambiguous local SQL alias; all final assignment cases passed. Five actual structural migrations included. Independent multi-session, public reconstruction and full restore remain outstanding.
+
 ## Retention V1 technical pilot — schema 0.7.7 / contract 0.8.13 — 2026-12-04
 
 - Reuse the existing field-evidence and operation ledger for typed IV-range observations, with strict positive-filter validation, append-only corrections, expected version and exact retries. No new tables.

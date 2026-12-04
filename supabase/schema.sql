@@ -55,12 +55,16 @@ BEGIN;
 \ir migrations/20261201233359_pogo_resource_reconciliation_v2_pilot_contract.sql
 \ir migrations/20261204190213_pogo_retention_v1_assertion_pilot.sql
 \ir migrations/20261204190417_pogo_retention_v1_iv_observation_clock_guard.sql
+; -- terminate the exact ledger statement if it lacked a final semicolon
+\ir migrations/20261204190830_pogo_retention_v1_conflict_and_plan_guards.sql
+\ir migrations/20261204190954_pogo_retention_v1_slot_consistency.sql
+\ir migrations/20261204191019_pogo_retention_v1_slot_alias_fix.sql
 
 -- Public reconstruction only: local runtime configuration and authorization are not shipped.
 INSERT INTO pogo_meta.technical_contracts(version,schema_version,body)
-SELECT '0.8.13','0.7.7',body || E'\n\nRetention V1: conservative assertion-only pilot, typed IV range evidence, read-only preview. Requires locally configured and explicitly approved pilot rule pack. No production authorization or transfer recommendation. See docs/retention.md.'
+SELECT '0.8.14','0.7.7',body || E'\n\nRetention V1: conservative assertion-only pilot, typed IV range evidence, read-only preview. Requires locally configured and explicitly approved pilot rule pack. No production authorization or transfer recommendation. See docs/retention.md.'
 FROM pogo_meta.technical_contracts WHERE version='0.8.8';
-UPDATE pogo_meta.system_state SET schema_version='0.7.7',contract_version='0.8.13',updated_at=clock_timestamp()
+UPDATE pogo_meta.system_state SET schema_version='0.7.7',contract_version='0.8.14',updated_at=clock_timestamp()
 WHERE singleton AND schema_version='0.7.6' AND contract_version='0.8.8' AND readiness='building';
 
 COMMIT;
