@@ -69,3 +69,7 @@ Pin personal progress to immutable definition revisions. Use structured document
 ## Planning and assessments
 
 Keep goals, assessments, decisions, planned actions and confirmed executions logically distinct within a small typed revision architecture. Planned costs never modify the ledger; execution records refer to existing evidence and resource events. Derive review flags from pinned input revisions and current state. Do not equate approval with execution.
+
+## Resource reconciliation V2
+
+Resolve ambiguous resource observations through evidence-linked, versioned preview/apply within the existing ledger, not through global replay or direct balance writes. See [Resource reconciliation V2](resource-reconciliation.md).

@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.7
+# Public technical contract reference — 0.8.8
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -93,3 +93,7 @@ See [Context API 2.0](context-sync.md). The new functions are read-only and use 
 ## Final context API (0.8.7)
 
 See [Context synchronization](context-sync.md). Full is the safe default; explicit delta is same-interaction only. Every current configuration item must be explicitly classified and described; missing assignments and stale catalog references produce conservative full fallback and warnings. No change to legacy initialization, handovers or domain writes. Local runtime configurations and pilot evidence are private.
+
+## Resource reconciliation V2 (0.8.8)
+
+See [Resource reconciliation V2](resource-reconciliation.md) for the controlled preview/apply contract, local authorization gate, separate audit and immutable evidence. No automatic release on reconstruction.

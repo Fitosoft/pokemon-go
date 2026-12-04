@@ -50,5 +50,8 @@ BEGIN;
 \ir migrations/20261201202207_pogo_context_manifest_pilot_contract.sql
 \ir migrations/20261201230526_pogo_context_final_modes_classification.sql
 \ir migrations/20261201230728_pogo_context_final_operational_release.sql
+\ir migrations/20261201232712_pogo_resource_reconciliation_v2.sql
+\ir migrations/20261201233059_pogo_resource_reconciliation_guards_and_diagnostics.sql
+\ir migrations/20261201233359_pogo_resource_reconciliation_v2_pilot_contract.sql
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

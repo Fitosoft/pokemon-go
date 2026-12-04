@@ -1,5 +1,12 @@
 # Changelog
 
+## Schema 0.7.6 / contract 0.8.8 — 2026-12-04
+
+- Add controlled resource reconciliation using existing ledger tables, immutable original evidence and separate reconciliation audit rows.
+- Support evidence-only clarification, selected snapshots and ordered unresolved movements with versioned preview/apply, coverage, duplicate checks and temporal bounds.
+- Expose effective dispositions and balance quality; preserve planning references and distinguish actual movements from audits.
+- Reference deployment four-pool pilot passed; independent readback and security review confirmed. Public migration history is sanitized; local authorization is separate. Independent reconstruction and multi-session/restore testing remain open.
+
 ## Schema 0.7.5 / contract 0.8.7 — 2026-12-02
 
 - Finalize Context API 2.0 after four successful reference-deployment pilots and approved regression tests.

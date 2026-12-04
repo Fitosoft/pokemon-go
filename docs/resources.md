@@ -34,3 +34,7 @@ The optional [starter catalog](../supabase/seeds/resource_catalog.sql) contains 
 ## Validation
 
 Sequential tests in the reference deployment covered operation retry, duplicate events, late movements, discrepancies, stale version, negative balance, atomic rollback, unknown timing, zero balance, explicit reconciliation, separate periods, direct-write rejection, delegated item creation and delegated pool rejection. Test fixtures were rolled back. True multi-session tests and independent public reconstruction remain deferred. Planned actions, verified game-cost rules, and complete pool mappings are separate future work.
+
+## Controlled reconciliation V2 (schema 0.7.6)
+
+The V2 API supersedes the older reconciliation details above: verified bounded movements may apply with proven ordering, and ambiguous evidence may be resolved through controlled preview/apply without rewriting original history. See [Resource reconciliation V2](resource-reconciliation.md) for the current model, authorization, coverage and limitations.
