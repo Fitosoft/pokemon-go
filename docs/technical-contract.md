@@ -107,3 +107,7 @@ The reference deployment strengthened checkpoint verification and explicitly aut
 ## Local contract 0.8.11 (schema unchanged)
 
 Routine read-only database-size and cron monitoring is assigned to the locally designated coordination role; repair, configuration and measurement writes remain with technical administration. See [Database size monitoring](database-size-monitoring.md). The reference deployment also strengthened local recommendation-quality and work-completion rules. These private operational policies are not public seed data. No structural migration, database grants or new domain write authority. Public reference baseline remains unchanged.
+
+## Local contract 0.8.12 (schema unchanged)
+
+The development-ideas register is administrative metadata, maintained by the designated technical administrator. The local contract explicitly permits targeted individual inserts or updates with stable idea identity, current-row checks, transactional conflict detection and readback. This is not permission for direct domain-data writes, bulk changes, deletion or expanded database grants. Detailed design drafts remain versioned private configuration. A planned idea is not implementation approval. Public reference baseline remains unchanged.

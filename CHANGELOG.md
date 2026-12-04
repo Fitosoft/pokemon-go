@@ -1,5 +1,10 @@
 # Changelog
 
+## Local contract 0.8.12 (schema 0.7.6) — 2026-12-04
+
+- Clarify targeted technical-administrator maintenance of the existing administrative ideas register; stable identity, conflict checks and readback, no bulk operations or deletion.
+- No DDL, ACL or domain-data changes. Private design and player preferences remain in local configuration. Public reference remains 0.8.8.
+
 ## Local contract 0.8.11 (schema 0.7.6) — 2026-12-04
 
 - Delegate routine read-only cron, measurement-completeness and size-trend checks to the authorized coordinator, while retaining technical repair and measurement writes with administration.
