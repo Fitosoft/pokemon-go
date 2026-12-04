@@ -1,5 +1,12 @@
 # Changelog
 
+## Retention V1 technical pilot — schema 0.7.7 / contract 0.8.13 — 2026-12-04
+
+- Reuse the existing field-evidence and operation ledger for typed IV-range observations, with strict positive-filter validation, append-only corrections, expected version and exact retries. No new tables.
+- Enumerate consistent IV combinations and respect IV-changing lifecycle boundaries; conservative read-only preview with known protection and typed PvP assertions, stale guards and explicit unresolved criteria. No transfer recommendation or production range-write authorization in pilot mode.
+- Six IV calculation cases, twelve rollback-based synthetic assertions, three additional denial checks, and eighteen local read-only fixtures exercised. Private test identities and configuration omitted. Independent concurrency and reconstruction testing remain outstanding.
+- Include both actual structural migrations; public reconstruction-only metadata sets the reference baseline without releasing a fresh installation.
+
 ## Local contract 0.8.12 (schema 0.7.6) — 2026-12-04
 
 - Clarify targeted technical-administrator maintenance of the existing administrative ideas register; stable identity, conflict checks and readback, no bulk operations or deletion.

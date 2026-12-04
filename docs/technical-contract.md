@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.8
+# Public technical contract reference — 0.8.13
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -111,3 +111,7 @@ Routine read-only database-size and cron monitoring is assigned to the locally d
 ## Local contract 0.8.12 (schema unchanged)
 
 The development-ideas register is administrative metadata, maintained by the designated technical administrator. The local contract explicitly permits targeted individual inserts or updates with stable idea identity, current-row checks, transactional conflict detection and readback. This is not permission for direct domain-data writes, bulk changes, deletion or expanded database grants. Detailed design drafts remain versioned private configuration. A planned idea is not implementation approval. Public reference baseline remains unchanged.
+
+## Retention V1 (technical pilot, schema 0.7.7)
+
+See [Retention V1](retention.md). The four new routines are invoker-only with empty search paths and privileged execution. A private, versioned `retention_v1_pilot` configuration gates scoped previews and synthetic-only writes. Public installation does not include that pack and stays in building. This is not a production evaluator; unknown criteria and unproven coverage prohibit transfer recommendations. Existing inventory and assessment APIs retain their signatures.

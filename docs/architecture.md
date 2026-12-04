@@ -73,3 +73,7 @@ Keep goals, assessments, decisions, planned actions and confirmed executions log
 ## Resource reconciliation V2
 
 Resolve ambiguous resource observations through evidence-linked, versioned preview/apply within the existing ledger, not through global replay or direct balance writes. See [Resource reconciliation V2](resource-reconciliation.md).
+
+## Retention V1 pilot
+
+Reuse versioned configuration, inventory field evidence, existing assessments and planning objects. A typed, scoped read-only evaluator distinguishes observed facts, eligibility, proven protection and unresolved demand. Missing source data stays unknown; there is no complete comparison/assignment engine or automatic transfer in the pilot. See [retention.md](retention.md).

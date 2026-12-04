@@ -12,7 +12,7 @@ An unofficial, independent project exploring how multiple AI-assisted specialist
 
 ## Current baseline
 
-Schema **0.7.6**, technical contract **0.8.8**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. Resource reconciliation V2 was operationally accepted on 2026-12-04; its local runtime contract advanced to 0.8.9 without structural changes. The public reference contract remains 0.8.8. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
+Schema **0.7.7**, public technical reference **0.8.13**, architecture milestone **R2.1**. The original deployment passed a small inventory pilot. Resource reconciliation V2 was operationally accepted on 2026-12-04; its local runtime contract advanced to 0.8.9 without structural changes. Retention V1 adds a deliberately limited, assertion-only technical pilot. The local rule pack and approval are not shipped; neither production IV-range writes nor transfer recommendations are released. The public reconstruction intentionally starts in `building`, with no player inventory and no automatic release.
 
 ## Documentation
 
@@ -21,6 +21,7 @@ Schema **0.7.6**, technical contract **0.8.8**, architecture milestone **R2.1**.
 - [Shared mailbox](docs/mailbox.md)
 - [Resource ledger](docs/resources.md)
 - [Resource reconciliation V2](docs/resource-reconciliation.md)
+- [Retention V1 pilot](docs/retention.md)
 - [Inventory extensions](docs/inventory-extensions.md)
 - [Chat initialization and quick capture](docs/chat-initialization.md)
 - [Data model](docs/data-model.md)
