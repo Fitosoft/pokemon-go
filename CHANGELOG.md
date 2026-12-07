@@ -1,5 +1,11 @@
 # Changelog
 
+## Retention V1 collection increment — schema 0.7.8 / contract 0.8.16 — 2026-12-07
+
+- Add typed positive rarity, intended age-guarantee reserve, desired variant and size slots, and verified relative total-IV quality to the read-only pilot. Keep actual trade eligibility and demand separate.
+- Validate explicit bounded species-cohort attestations against current member versions, evidence fingerprints and verified relevant properties; explicit observed absence is confined to nullable form/costume/background fields. Missing information is not a negative fact. Unverified numerical hints never establish interchangeability.
+- Include four actual structural migrations and six new privileged invoker-only helpers. No new tables, no production range writes or transfer recommendation. A timestamp-format metadata correction and a SQL alias correction were tested successfully. Thirteen rollback assertions, twenty-six representative real previews and a separate sixteen-member reserve readback passed locally. No synthetic rows remained. Private references omitted from public reconstruction.
+
 ## Retention V1 pilot refinements — contract 0.8.14 (schema 0.7.7) — 2026-12-04
 
 - Preserve unresolved scalar-IV conflicts across unrelated inventory revisions; propagate conflict to combat assertions. A verified current time-bounded direct target of one ready/approved plan can establish temporary protection; ambiguous or outdated plans remain unresolved.

@@ -1,0 +1,82 @@
+CREATE OR REPLACE FUNCTION pogo.retention_collection_state(p_id uuid, p_rule_revision integer, p_as_of timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO ''
+AS $function$
+DECLARE pack jsonb;cfg jsonb;r pogo.pokemon%rowtype;j jsonb;peer pogo.pokemon%rowtype;iv jsonb;peeriv jsonb;rel text;refs jsonb:='[]';matches jsonb:='[]';hints jsonb:='[]';evolutions jsonb:='[]';cohorts jsonb:='[]';rr jsonb;slot jsonb;sel jsonb;k text;ok boolean;rare_state text:='unknown';reserve_state text:='unknown';variant_state text:='unknown';size_state text:='unknown';quality_state text:='unknown';own_verified boolean;peer_verified boolean;cv jsonb;valid_cohort jsonb;quantity integer;quota jsonb;matched_count integer;f record;ref_time timestamptz;ref_end timestamptz;plan_review jsonb;pack_time timestamptz;species_count integer;
+BEGIN
+ IF p_as_of IS NULL OR NOT isfinite(p_as_of) OR p_as_of>clock_timestamp() THEN RAISE EXCEPTION 'invalid collection time';END IF;
+ SELECT content::jsonb,changed_at INTO pack,pack_time FROM pogo_meta.project_config WHERE config_key='retention_v1_pilot' AND is_current AND version=p_rule_revision;
+ cfg:=pack->'collection_increment';
+ IF pack IS NULL OR pack->>'mode' IS DISTINCT FROM 'pilot' OR pack_time>p_as_of OR cfg->>'format' IS DISTINCT FROM '1' THEN RAISE EXCEPTION 'collection pilot pack unavailable';END IF;
+ FOR k IN SELECT unnest(ARRAY['reserve','rare_rules','evolution_rules','slots','cohorts']) LOOP
+ IF jsonb_typeof(cfg->k) IS DISTINCT FROM 'array' OR jsonb_array_length(cfg->k)>60 THEN RAISE EXCEPTION 'invalid collection pack section: %',k;END IF;
+ END LOOP;
+ IF EXISTS(SELECT 1 FROM unnest(ARRAY['rare_rules','evolution_rules','slots','cohorts']) section WHERE (SELECT count(DISTINCT x->>'id') FROM jsonb_array_elements(cfg->section) x)<>jsonb_array_length(cfg->section)) OR (SELECT count(DISTINCT x->>'pokemon_id') FROM jsonb_array_elements(cfg->'reserve') x)<>jsonb_array_length(cfg->'reserve') THEN RAISE EXCEPTION 'duplicate or missing collection reference identity';END IF;
+ SELECT * INTO r FROM pogo.pokemon WHERE id=p_id AND status='owned' AND updated_at<=p_as_of;
+ IF NOT FOUND THEN RAISE EXCEPTION 'collection pokemon unavailable';END IF;
+ j:=to_jsonb(r);iv:=pogo.retention_iv_state(p_id,p_as_of);own_verified:=pogo.retention_iv_verified(p_id,p_as_of);
+ -- Explicit individual reserve references, never a free-text classifier.
+ FOR rr IN SELECT value FROM jsonb_array_elements(cfg->'reserve') WHERE value->>'pokemon_id'=p_id::text LOOP
+ IF rr->>'version'=r.version::text AND r.collection_protected IS TRUE AND (r.protection_until IS NULL OR r.protection_until>p_as_of) AND pogo.retention_verified_field(p_id,'collection_protected','true',p_as_of,(rr->>'evidence_id')::uuid) AND EXISTS(SELECT 1 FROM pogo.pokemon_field_evidence e WHERE e.id=(rr->>'evidence_id')::uuid AND e.source_type='user') THEN
+ reserve_state:='true';refs:=refs||jsonb_build_array(jsonb_build_object('criterion','TRADE.OLD','evidence_id',rr->>'evidence_id','meaning','intended_reserve_not_trade_guarantee'));
+ END IF;
+ END LOOP;
+ SELECT coalesce(jsonb_agg(jsonb_build_object('code',c.code,'balance_id',b.id,'version',b.version,'quantity',b.quantity,'basis_history_id',b.basis_history_id,'effective_to',b.effective_to,'needs_reconcile',b.needs_reconcile) ORDER BY c.code),'[]') INTO quota FROM pogo.resource_catalog c JOIN pogo.resource_balances b ON b.resource_id=c.id WHERE c.code IN ('guaranteed_lucky_trades_used','guaranteed_lucky_trades_limit') AND b.updated_at<=p_as_of;
+ -- Rules are positive and source-pinned, with an explicit review horizon.
+ FOR rr IN SELECT value FROM jsonb_array_elements(cfg->'rare_rules') WHERE value->>'species'=r.species_name LOOP
+ ref_time:=pogo.planning_time(rr->'verified_at');ref_end:=pogo.planning_time(rr->'valid_until');
+ ok:=coalesce(rr->>'scope'='species_all_forms' AND rr->>'classification'='limited_research_encounter' AND coalesce(btrim(rr->>'id'),'')<>'' AND coalesce(btrim(rr->>'source_ref'),'')<>'' AND ref_time<=p_as_of AND ref_end>p_as_of,false);
+ IF ok THEN
+ IF pogo.retention_verified_field(p_id,'species_name',j->'species_name',p_as_of) THEN rare_state:='true';END IF;
+ refs:=refs||jsonb_build_array(jsonb_build_object('criterion','COL.RARE','reference_id',rr->>'id','source_ref',rr->>'source_ref','identity_verified',pogo.retention_verified_field(p_id,'species_name',j->'species_name',p_as_of)));
+ END IF;
+ END LOOP;
+ FOR rr IN SELECT value FROM jsonb_array_elements(cfg->'evolution_rules') WHERE value->>'species'=r.species_name LOOP
+ ref_time:=pogo.planning_time(rr->'verified_at');ref_end:=pogo.planning_time(rr->'valid_until');
+ IF rr->>'required_gender' IN ('female','male') AND coalesce(btrim(rr->>'target'),'')<>'' AND coalesce(btrim(rr->>'source_ref'),'')<>'' AND ref_time<=p_as_of AND ref_end>p_as_of THEN
+ evolutions:=evolutions||jsonb_build_array(jsonb_build_object('reference_id',rr->>'id','target',rr->>'target','required_gender',rr->>'required_gender','candy_required',rr->'candy_required','gender_path',CASE WHEN pogo.retention_verified_field(p_id,'species_name',j->'species_name',p_as_of) AND pogo.retention_verified_field(p_id,'gender',j->'gender',p_as_of) THEN CASE WHEN r.gender=rr->>'required_gender' THEN 'eligible_gender' ELSE 'ineligible_gender' END ELSE 'unknown' END,'desired_slot','unknown','actual_evolution_ready','unknown','source_ref',rr->>'source_ref'));
+ END IF;
+ END LOOP;
+ FOR rr IN SELECT value FROM jsonb_array_elements(cfg->'cohorts') WHERE value->>'species'=r.species_name LOOP
+ cv:=pogo.retention_collection_cohort(rr,p_as_of);
+ cohorts:=cohorts||jsonb_build_array(jsonb_build_object('id',rr->>'id','validation',cv));
+ END LOOP;
+ -- Positive slots require a curated, explicit user-demand reference, exact
+ -- selected member version, verified matching properties, and one copy.
+ FOR slot IN SELECT value FROM jsonb_array_elements(cfg->'slots') WHERE value->>'pokemon_id'=p_id::text LOOP
+ ref_time:=pogo.planning_time(slot->'verified_at');ref_end:=pogo.planning_time(slot->'valid_until');
+ IF slot->>'kind' IS NULL OR slot->>'kind' NOT IN ('variant','size','quality') OR slot->>'version' IS DISTINCT FROM r.version::text OR slot->>'species' IS DISTINCT FROM r.species_name OR slot->>'quantity' IS DISTINCT FROM '1' OR slot->>'demand_source' NOT IN ('user','test') OR coalesce(btrim(slot->>'source_ref'),'')='' OR coalesce(btrim(slot->>'id'),'')='' OR ref_time IS NULL OR ref_time>p_as_of OR ref_end IS NULL OR ref_end<=p_as_of OR jsonb_typeof(slot->'selector') IS DISTINCT FROM 'object' OR slot->>'demand_source' IS NULL OR ((slot->>'demand_source'='test') IS DISTINCT FROM (r.species_name LIKE 'test_retention_%')) THEN CONTINUE;END IF;
+ IF (SELECT count(*) FROM jsonb_array_elements(cfg->'slots') x WHERE x->>'id'=slot->>'id')<>1 THEN CONTINUE;END IF;
+ sel:=slot->'selector';ok:=pogo.retention_verified_field(p_id,'species_name',j->'species_name',p_as_of);
+ IF NOT ok AND slot->>'identity_proof' IS NOT NULL THEN
+ ok:=r.collection_protected IS TRUE AND (r.protection_until IS NULL OR r.protection_until>p_as_of) AND pogo.retention_verified_field(p_id,'collection_protected','true',p_as_of,(slot->>'identity_proof')::uuid) AND EXISTS(SELECT 1 FROM pogo.pokemon_field_evidence e WHERE e.id=(slot->>'identity_proof')::uuid AND e.source_type='user');
+ END IF;
+ IF NOT ok THEN CONTINUE;END IF;
+ IF slot->>'kind'='size' AND (sel->>'size_class' IS NULL OR sel->>'size_class' NOT IN ('xxs','xxl') OR (SELECT count(*) FROM jsonb_object_keys(sel))<>1) THEN CONTINUE;END IF;
+ IF slot->>'kind'='variant' AND (sel='{}'::jsonb OR NOT (sel ?| ARRAY['is_shiny','form','costume_code','background_code','gender'])) THEN CONTINUE;END IF;
+ FOR f IN SELECT key,value FROM jsonb_each(sel) LOOP
+ IF f.key NOT IN ('is_shiny','form','costume_code','background_code','gender','size_class') OR j->f.key IS DISTINCT FROM f.value OR NOT pogo.retention_verified_field(p_id,f.key,f.value,p_as_of) THEN ok:=false;END IF;
+ END LOOP;
+ IF NOT ok THEN CONTINUE;END IF;
+ IF slot->>'kind'='quality' THEN
+ SELECT x->'validation' INTO valid_cohort FROM jsonb_array_elements(cohorts) x WHERE x->>'id'=slot->>'cohort_id';
+ IF valid_cohort->>'valid' IS DISTINCT FROM 'true' OR NOT own_verified OR jsonb_array_length(valid_cohort->'members')<2 THEN CONTINUE;END IF;
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(valid_cohort->'members') m WHERE m->>'id'<>p_id::text AND (NOT pogo.retention_iv_verified((m->>'id')::uuid,p_as_of) OR pogo.retention_iv_comparison(iv,pogo.retention_iv_state((m->>'id')::uuid,p_as_of))<>'strictly_higher_total')) THEN CONTINUE;END IF;
+ quality_state:='true';
+ ELSIF slot->>'kind'='variant' THEN variant_state:='true';
+ ELSE size_state:='true';END IF;
+ matches:=matches||jsonb_build_array(jsonb_build_object('slot_id',slot->>'id','kind',slot->>'kind','pokemon_id',p_id,'pokemon_version',r.version,'quantity',1,'source_ref',slot->>'source_ref','selector',sel));
+ END LOOP;
+ SELECT count(*) INTO species_count FROM pogo.pokemon p WHERE p.status='owned' AND p.species_name=r.species_name;
+ IF species_count<=30 THEN
+ FOR peer IN SELECT * FROM pogo.pokemon p WHERE p.status='owned' AND p.species_name=r.species_name AND p.id<>p_id ORDER BY p.id LOOP
+ IF peer.updated_at>p_as_of THEN CONTINUE;END IF;
+ peeriv:=pogo.retention_iv_state(peer.id,p_as_of);peer_verified:=pogo.retention_iv_verified(peer.id,p_as_of);rel:=pogo.retention_iv_comparison(iv,peeriv);
+ hints:=hints||jsonb_build_array(jsonb_build_object('peer_id',peer.id,'peer_version',peer.version,'peer_cp',peer.cp,'peer_min_total',peeriv->'min_total','peer_max_total',peeriv->'max_total','stored_numeric_relation',rel,'verified_numeric_relation',CASE WHEN own_verified AND peer_verified THEN rel ELSE 'unknown' END,'same_recorded_form',r.form IS NOT DISTINCT FROM peer.form,'variant_difference_or_unknown',CASE WHEN EXISTS(SELECT 1 FROM unnest(ARRAY['is_shiny','form','gender','size_class','costume_code','background_code']) AS prop(field_name) WHERE to_jsonb(r)->>prop.field_name IS NOT NULL AND to_jsonb(peer)->>prop.field_name IS NOT NULL AND to_jsonb(r)->prop.field_name IS DISTINCT FROM to_jsonb(peer)->prop.field_name) THEN 'different_recorded' WHEN r.is_shiny IS NULL OR peer.is_shiny IS NULL OR r.form IS NULL OR peer.form IS NULL THEN 'unknown' ELSE 'not_proven' END,'interchangeability_proven',false,'replacement_authorized',false));
+ END LOOP;
+ END IF;
+ SELECT coalesce(jsonb_agg(jsonb_build_object('id',x->>'object_id','version',x->'version','status',x->'document'->>'status','derived',x->'derived','quantity',x->'document'->'quantity','due_at',x->'document'->'due_at','research_refs',x->'document'->'research','pokemon_refs',x->'document'->'pokemon') ORDER BY x->>'object_id'),'[]') INTO plan_review FROM jsonb_array_elements(pogo.get_planning_overview('action',NULL)) x WHERE EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(x->'document'->'pokemon','[]')) y WHERE y->>'id'=p_id::text) AND (x->>'recorded_at')::timestamptz<=p_as_of AND x->'document'->>'status' NOT IN ('rejected','cancelled','superseded') AND x->'derived'->>'execution_status'<>'executed';
+ RETURN jsonb_build_object('criteria',jsonb_build_object('COL.RARE',rare_state,'TRADE.OLD',reserve_state,'COL.VARIANT',variant_state,'COL.SIZE',size_state,'COL.QUALITY',quality_state),'references',refs,'selected_collection_slots',matches,'evolution_options',evolutions,'cohorts',cohorts,'relative_iv_hints',hints,'own_iv_verified',own_verified,'species_group_count',species_count,'comparison_hints_truncated',species_count>30,'quota_refs',CASE WHEN reserve_state='true' THEN quota ELSE '[]'::jsonb END,'trade_guarantee','unknown','plan_review_refs',plan_review,'transfer_recommendations_enabled',false);
+END $function$;

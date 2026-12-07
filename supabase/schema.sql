@@ -67,5 +67,17 @@ FROM pogo_meta.technical_contracts WHERE version='0.8.8';
 UPDATE pogo_meta.system_state SET schema_version='0.7.7',contract_version='0.8.14',updated_at=clock_timestamp()
 WHERE singleton AND schema_version='0.7.6' AND contract_version='0.8.8' AND readiness='building';
 
+\ir migrations/20261207050418_pogo_retention_v1_collection_evidence.sql
+\ir migrations/20261207050429_pogo_retention_v1_collection_preview.sql
+\ir migrations/20261207050657_pogo_retention_v1_collection_scope_refinement.sql
+\ir migrations/20261207050816_pogo_retention_v1_collection_alias_fix.sql
+
+-- Public reference metadata only; no local pack or release authorization.
+INSERT INTO pogo_meta.technical_contracts(version,schema_version,body)
+SELECT '0.8.16','0.7.8',body || E'\n\nRetention V1 collection increment: verified positive collection references, explicit scoped coverage, IV comparison hints. Private typed pack required; no production writes or transfer recommendation. See docs/retention.md.'
+FROM pogo_meta.technical_contracts WHERE version='0.8.14';
+UPDATE pogo_meta.system_state SET schema_version='0.7.8',contract_version='0.8.16',updated_at=clock_timestamp()
+WHERE singleton AND schema_version='0.7.7' AND contract_version='0.8.14' AND readiness='building';
+
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

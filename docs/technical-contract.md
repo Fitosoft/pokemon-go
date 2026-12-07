@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.14
+# Public technical contract reference — 0.8.16
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -117,3 +117,7 @@ The development-ideas register is administrative metadata, maintained by the des
 See [Retention V1](retention.md). The five new routines are invoker-only with empty search paths and privileged execution. A private, versioned `retention_v1_pilot` configuration gates scoped previews and synthetic-only writes. Public installation does not include that pack and stays in building. This is not a production evaluator; unknown criteria and unproven coverage prohibit transfer recommendations. Existing inventory and assessment APIs retain their signatures.
 
 Pilot refinement: `pogo.retention_check_slots(jsonb,jsonb,jsonb)` is a pure bounded structural validator. It verifies declared quantities, simultaneous groups, consistent build keys and remaining replacement witnesses, not evidence, eligibility, dominance or actual coverage. A current, source-verified ready/approved time-bounded action with one directly pinned target may establish temporary protection; unresolved scalar IV conflicts are retained conservatively and suppress dependent PvP assertions. See retention.md. No operational authorization.
+
+## Collection increment (schema 0.7.8)
+
+The private current pilot pack includes a typed collection_increment format 1 object. The interpreter 1.1 reads only its current approved revision. Six new invoker-only functions validate exact current field evidence, evidence fingerprints, total-IV intervals, scoped collection cohorts and typed positive collection reasons. The public installation contains no private pack. Preview can return positive collection slots and evidence references, but never a transfer candidate. See [retention.md](retention.md) for precise shapes and limitations.
