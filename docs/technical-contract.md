@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.16
+# Public technical contract reference — 0.8.18
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -121,3 +121,7 @@ Pilot refinement: `pogo.retention_check_slots(jsonb,jsonb,jsonb)` is a pure boun
 ## Collection increment (schema 0.7.8)
 
 The private current pilot pack includes a typed collection_increment format 1 object. The interpreter 1.1 reads only its current approved revision. Six new invoker-only functions validate exact current field evidence, evidence fingerprints, total-IV intervals, scoped collection cohorts and typed positive collection reasons. The public installation contains no private pack. Preview can return positive collection slots and evidence references, but never a transfer candidate. See [retention.md](retention.md) for precise shapes and limitations.
+
+## Combat increment (schema 0.7.9)
+
+`pogo.retention_combat_state(uuid,integer,timestamptz)` reads the private current pilot bundle, with bounded typed demand records and form references. Current goal/assessment/execution versions, evidence quality and scenario are separate from selected candidate intent and actual slot assignment. The new Mega and Max primary paths are intentionally narrow. Current Mega readiness, PvP meta and unproven performance remain unknown. The existing preview API stays read-only and cannot authorize transfers. See [retention.md](retention.md).

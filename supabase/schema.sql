@@ -79,5 +79,16 @@ FROM pogo_meta.technical_contracts WHERE version='0.8.14';
 UPDATE pogo_meta.system_state SET schema_version='0.7.8',contract_version='0.8.16',updated_at=clock_timestamp()
 WHERE singleton AND schema_version='0.7.7' AND contract_version='0.8.14' AND readiness='building';
 
+\ir migrations/20261207113210_pogo_retention_v1_combat_demand.sql
+\ir migrations/20261207113354_pogo_retention_v1_combat_alias_fix.sql
+\ir migrations/20261207113414_pogo_retention_v1_combat_json_precedence_fix.sql
+
+-- Public reference metadata only; no local pack or release authorization.
+INSERT INTO pogo_meta.technical_contracts(version,schema_version,body)
+SELECT '0.8.18','0.7.9',body || E'\n\nRetention V1 combat increment: bounded typed demand, separately verified role and scenario assertions, historical activation references, no assignment or transfer. Private rule pack required. See docs/retention.md.'
+FROM pogo_meta.technical_contracts WHERE version='0.8.16';
+UPDATE pogo_meta.system_state SET schema_version='0.7.9',contract_version='0.8.18',updated_at=clock_timestamp()
+WHERE singleton AND schema_version='0.7.8' AND contract_version='0.8.16' AND readiness='building';
+
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

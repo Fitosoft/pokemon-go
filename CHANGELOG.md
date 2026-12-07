@@ -1,5 +1,11 @@
 # Changelog
 
+## Retention V1 combat increment — schema 0.7.9 / contract 0.8.18 — 2026-12-07
+
+- Add a bounded typed demand evaluator for Mega catch bonuses, Max attacker role candidates and an existing Great League entry assessment. Demand, role capability, current scenario performance, historical activation and actual assignment are distinct states. A verified past activation is not a current cooldown, Mega level or cost.
+- Introduce narrow positive paths for selected, verified Mega catch-bonus demand and boss-specific Max attacker performance, using pinned current reference versions and typed damage metrics. Wrong-domain or stale assessments cannot establish performance; missing or provisional demand is not a negative fact. No solver, automatic transfer, new table or production range writes.
+- Thirteen rollback assertions, 24 current owned regression fixtures, two formerly owned fixture denials and a 16-member reserve readback exercised locally. Synthetic Pokemon, resource pools and temporary rule revisions rolled back. Corrected source reference revision parsing, a SQL alias and JSON operator precedence; tests passed on final implementation. Three actual structural migrations included. Independent concurrency, public reconstruction and full restore remain outstanding.
+
 ## Retention V1 collection increment — schema 0.7.8 / contract 0.8.16 — 2026-12-07
 
 - Add typed positive rarity, intended age-guarantee reserve, desired variant and size slots, and verified relative total-IV quality to the read-only pilot. Keep actual trade eligibility and demand separate.

@@ -81,3 +81,5 @@ Reuse versioned configuration, inventory field evidence, existing assessments an
 The pilot also includes a pure structural assignment validator, separate from factual eligibility, demand and eventual selection. It cannot certify coverage or authorize a transfer.
 
 The collection increment uses a private typed reference/demand bundle with explicit positive source evidence and bounded cohort attestations. It does not duplicate inventory or build a full Pokedex. Numerical comparison and confirmed interchangeable demand remain distinct.
+
+The combat increment separates typed demand and candidate intent from capability, current scenario evidence, and final compatible allocation. It reuses planning objects, individual evidence and historical resource-linked executions; it does not simulate battles or store a second Mega state model.
