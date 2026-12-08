@@ -90,5 +90,9 @@ FROM pogo_meta.technical_contracts WHERE version='0.8.16';
 UPDATE pogo_meta.system_state SET schema_version='0.7.9',contract_version='0.8.18',updated_at=clock_timestamp()
 WHERE singleton AND schema_version='0.7.8' AND contract_version='0.8.16' AND readiness='building';
 
+\ir migrations/20261207154402_pogo_retention_v1_allocation_pilot.sql
+\ir migrations/20261207161107_pogo_retention_v1_allocation_witness_guards.sql
+INSERT INTO pogo_meta.technical_contracts(version,schema_version,body) SELECT '0.8.19','0.7.10',body || E'\nAllocation pilot: read-only positive collection slots and replacement blockers; no operative release.' FROM pogo_meta.technical_contracts WHERE version='0.8.18';
+UPDATE pogo_meta.system_state SET schema_version='0.7.10',contract_version='0.8.19',updated_at=clock_timestamp() WHERE singleton AND schema_version='0.7.9' AND contract_version='0.8.18' AND readiness='building';
 COMMIT;
 -- Optional platform-specific pg_cron extension and job: see docs/database-size-monitoring.md.

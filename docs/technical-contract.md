@@ -1,4 +1,4 @@
-# Public technical contract reference — 0.8.18
+# Public technical contract reference — 0.8.19
 
 This is a generalized reference, not the runtime contract of any particular installation. Configure and publish the local contract in Supabase before enabling writes.
 
@@ -125,3 +125,7 @@ The private current pilot pack includes a typed collection_increment format 1 ob
 ## Combat increment (schema 0.7.9)
 
 `pogo.retention_combat_state(uuid,integer,timestamptz)` reads the private current pilot bundle, with bounded typed demand records and form references. Current goal/assessment/execution versions, evidence quality and scenario are separate from selected candidate intent and actual slot assignment. The new Mega and Max primary paths are intentionally narrow. Current Mega readiness, PvP meta and unproven performance remain unknown. The existing preview API stays read-only and cannot authorize transfers. See [retention.md](retention.md).
+
+## Allocation pilot (schema 0.7.10)
+
+`pogo.retention_preview_allocation(uuid[],integer,timestamptz,jsonb default '[]')` reuses current preview and structural slot validation. Positive collection slots use exact current versions, source references and evidence fingerprints, quantity one and current-build keys. Separate collection purposes are treated as non-simultaneous; no combat assignment inferred. Replacement input is a bounded array of canonical removed_uuid/replacement_uuid/slot_id witnesses, not caller-provided criterion states. Every proposal remains review: unresolved criteria, positive reasons, missing retained slot, protected candidates and out-of-scope witnesses are reported. Structural validation does not establish interchangeable eligibility or full coverage. No real negative recommendation, no global assignment, no transfer or production IV-range release. Six live assertions and ten synthetic structural/interval assertions passed; stale real cohort and full compatibility/coverage remain unresolved. No new tables. Invoker-only, empty search path, postgres-only. Public reconstruction remains building, private pack unchanged.

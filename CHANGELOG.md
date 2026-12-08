@@ -1,5 +1,9 @@
 # Changelog
 
+## Allocation pilot — schema 0.7.10 / contract 0.8.19 — 2026-12-08
+
+- Add bounded read-only allocation preview with positive collection slots and replacement blockers. Six live and ten synthetic assertions passed. No new tables or operational release.
+
 ## Retention V1 combat increment — schema 0.7.9 / contract 0.8.18 — 2026-12-07
 
 - Add a bounded typed demand evaluator for Mega catch bonuses, Max attacker role candidates and an existing Great League entry assessment. Demand, role capability, current scenario performance, historical activation and actual assignment are distinct states. A verified past activation is not a current cooldown, Mega level or cost.

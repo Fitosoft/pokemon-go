@@ -21,3 +21,5 @@ The three subsequent retention pilot refinements (conflict and plan guards, slot
 The four collection increment migrations dated 2026-12-07 are copied exactly from the structural ledger. The public reconstruction entry point adds the generic reference metadata transition from 0.7.7/0.8.14 to 0.7.8/0.8.16 in building state. No private collection bundle, user decisions, individual evidence or operational release is included.
 
 The three combat increment migrations dated 2026-12-07 are copied exactly from the deployed ledger. The public reconstruction entry point advances reference metadata from 0.7.8/0.8.16 to 0.7.9/0.8.18 only in building state. No private demand bundle, individual identifiers, approval or operative release is shipped.
+
+Two allocation migrations are copied exactly from the deployed ledger; public reference transition to 0.7.10/0.8.19 remains building.
